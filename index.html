@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="manifest" href="manifest.json">
+<title>Organic Neon Arcade</title>
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#050714;
+color:white;
+overflow:hidden;
+}
+.container{
+position:relative;
+z-index:2;
+padding:40px;
+}
+h1{
+font-size:42px;
+font-weight:300;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin-top:40px;
+}
+.card{
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.12);
+border-radius:24px;
+padding:20px;
+transition:0.3s;
+}
+.card:hover{
+transform:scale(1.03);
+}
+.blob{
+position:absolute;
+width:350px;
+height:350px;
+filter:blur(80px);
+opacity:0.6;
+border-radius:50%;
+animation:float 12s infinite ease-in-out;
+}
+.b1{background:#00F5FF;top:-100px;left:-100px;}
+.b2{background:#FF4FD8;bottom:-120px;right:-80px;}
+.b3{background:#9B5CFF;top:40%;left:60%;}
+@keyframes float{
+0%{transform:translate(0,0) scale(1);}
+50%{transform:translate(40px,-60px) scale(1.2);}
+100%{transform:translate(0,0) scale(1);}
+}
+button{
+margin-top:20px;
+padding:12px 20px;
+border:none;
+border-radius:14px;
+background:#00F5FF;
+color:#050714;
+font-weight:bold;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<div class="container">
+<h1>ORGANIC NEON ARCADE</h1>
+<p>AAA MODE ENGINE • Premium Futuristic PWA</p>
+
+<button onclick="alert('Engine AAA activé')">Launch Engine</button>
+
+<div class="grid">
+<div class="card"><h3>Prism Flow</h3><p>Adaptive gameplay</p></div>
+<div class="card"><h3>Hyper Maze</h3><p>Neon labyrinth</p></div>
+<div class="card"><h3>Quantum Drift</h3><p>Gravity reflex system</p></div>
+<div class="card"><h3>Stellar Drift</h3><p>Cosmic runner engine</p></div>
+</div>
+</div>
+
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./service-worker.js');
+}
+</script>
+
+</body>
+</html>
